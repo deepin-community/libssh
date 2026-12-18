@@ -1,107 +1,44 @@
-libssh (0.11.3-1deepin15) unstable; urgency=medium
+libssh (0.11.5-0+deb13u1) trixie-security; urgency=medium
 
-  * Rebuild with LTO enabled (dpkg vendor feature optimize/lto).
+  * New upstream security/bug fix release 0.11.4:
+    - CVE-2026-0964: SCP Protocol Path Traversal in ssh_scp_pull_request()
+    - CVE-2026-0965: Possible Denial of Service when parsing unexpected
+      configuration files
+    - CVE-2026-0966: Buffer underflow in ssh_get_hexa() on invalid input
+    - CVE-2026-0967: Specially crafted patterns could cause DoS
+    - CVE-2026-0968: OOB Read in sftp_parse_longname()
+    - CVE-2026-3731: Read buffer overrun when handling SFTP extensions
+    - Note: CVE-2025-14821 is Windows specific, does not apply to Linux
+    https://www.libssh.org/2026/02/10/libssh-0-12-0-and-0-11-4-security-releases/
+    (Closes: #1127693)
+  * New upstream security/bug fix release 0.11.5:
+    - CVE-2026-15370: Stack buffer overflow in SFTP server longname
+      construction
+    - CVE-2026-59843: Denial of service via zero advertised channel packet
+      size
+    - CVE-2026-59844: Denial of service via oversized SFTP read length
+    - CVE-2026-59845: Denial of service via unchecked ProxyCommand fork()
+      failure
+    - CVE-2026-59846: Information disclosure via ProxyCommand %r username
+      expansion
+    - CVE-2026-59847: Integrity downgrade via OpenSSL AES-GCM tag verification
+    - CVE-2026-59848: Denial of service via SFTP responses with unknown
+      request IDs
+    - CVE-2026-59849: Denial of service via automatic certificate
+      authentication loop
+    - CVE-2026-59850: Use-after-free via data callbacks on closed channels
+    - Zero-initialize every ssh_string
+    https://www.libssh.org/2026/07/21/libssh-0-12-1-and-0-11-5-security-releases/
+    (Closes: #1142537)
 
- -- tunaichao <tunaichao@uniontech.com>  Fri, 11 Sep 2026 16:42:04 +0800
+ -- Martin Pitt <mpitt@debian.org>  Sat, 01 Aug 2026 13:42:11 +0200
 
-libssh (0.11.3-1deepin14) unstable; urgency=medium
+libssh (0.11.2-1+deb13u1) trixie; urgency=medium
 
-  * fix(cve): CVE-2026-59843
+  * CVE-2025-8277 (Closes: #1114859)
+  * CVE-2025-8114 (Closes: #1109860)
 
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 21:05:22 +0800
-
-libssh (0.11.3-1deepin13) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59846
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 13:20:56 +0800
-
-libssh (0.11.3-1deepin12) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59849
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 13:11:23 +0800
-
-libssh (0.11.3-1deepin11) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59850
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 13:03:37 +0800
-
-libssh (0.11.3-1deepin10) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59845
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 12:54:40 +0800
-
-libssh (0.11.3-1deepin9) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-15370
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 12:49:16 +0800
-
-libssh (0.11.3-1deepin8) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59848
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 12:38:46 +0800
-
-libssh (0.11.3-1deepin7) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59847
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 12:25:10 +0800
-
-libssh (0.11.3-1deepin6) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-59844
-
- -- deepin-ci-robot <packages@deepin.org>  Mon, 27 Jul 2026 12:10:33 +0800
-
-libssh (0.11.3-1deepin5) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-0965
-
- -- deepin-ci-robot <packages@deepin.org>  Tue, 21 Jul 2026 10:21:34 +0800
-
-libssh (0.11.3-1deepin4) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-0968
-
- -- deepin-ci-robot <packages@deepin.org>  Tue, 21 Jul 2026 10:14:36 +0800
-
-libssh (0.11.3-1deepin3) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-0964
-
- -- deepin-ci-robot <packages@deepin.org>  Tue, 21 Jul 2026 10:08:08 +0800
-
-libssh (0.11.3-1deepin2) unstable; urgency=medium
-
-  * fix(cve): CVE-2026-0967
-
- -- deepin-ci-robot <packages@deepin.org>  Sat, 18 Jul 2026 08:44:40 +0800
-
-libssh (0.11.3-1deepin1) unstable; urgency=medium
-
-  * Fix CVE-2026-3731: out-of-bounds read in sftp_extensions_get_name
-    and sftp_extensions_get_data functions.
-
- -- deepin-ci-robot <packages@deepin.org>  Wed, 15 Apr 2026 17:33:19 +0800
-
-libssh (0.11.3-1) unstable; urgency=medium
-
-  * New upstream security/bug fix release:
-    - CVE-2025-8114: Fix NULL pointer dereference after allocation failure
-      (Closes: #1109860)
-    - CVE-2025-8277: Fix memory leak of ephemeral key pair during repeated
-      wrong KEX (Closes: #1114859)
-    - Potential use-after-free when send() fails during key exchange
-    - Fix possible timeout during KEX if client sends authentication too early
-    - Cleanup OpenSSL PKCS#11 provider when loaded
-    - Zeroize buffers containing private key blobs during export
-
- -- Martin Pitt <mpitt@debian.org>  Sun, 14 Sep 2025 09:54:50 +0200
+ -- Moritz Mühlenhoff <jmm@debian.org>  Tue, 04 Nov 2025 00:32:14 +0100
 
 libssh (0.11.2-1) unstable; urgency=medium
 
