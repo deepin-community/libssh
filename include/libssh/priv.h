@@ -245,6 +245,8 @@ int ssh_gettimeofday(struct timeval *__p, void *__t);
 # define LIBSSH_MEM_PROTECTION
 #endif
 
+#define SSH_DANGEROUS_SHELL_CHARS "'`\";&<>|(){}$\\,"
+
 /* forward declarations */
 struct ssh_common_struct;
 struct ssh_kex_struct;
@@ -472,6 +474,9 @@ char *ssh_strerror(int err_num, char *buf, size_t buflen);
 /** 55 defined options (5 bytes each) + terminator */
 #define SSH_TTY_MODES_MAX_BUFSIZE   (55 * 5 + 1)
 int encode_current_tty_opts(unsigned char *buf, size_t buflen);
+
+/** The default maximum file size for a configuration file */
+#define SSH_MAX_CONFIG_FILE_SIZE 16 * 1024 * 1024
 
 #ifdef __cplusplus
 }
